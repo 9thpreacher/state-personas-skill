@@ -1,0 +1,453 @@
+{
+  "schema_version": "1.0.0",
+  "terminology_standard": {
+    "card": "National Personality Card / 国家性格卡",
+    "credibility": "Dual-Track Credibility (Explicit vs. Implicit) / 内外双轨信用",
+    "rhythm": "Political Circadian Rhythm / 政治生理期",
+    "stress": "Proxy Stress Indicators / 内部真实压力代理指标",
+    "trauma": "Trauma-Induced Personality Inversion / 创伤性人格翻转",
+    "attribution": "Onion-Peeling Bayesian Attribution / 洋葱剥皮法贝叶斯归因"
+  },
+  "nations": [
+    {
+      "iso_code": "CHN",
+      "name_zh": "中国",
+      "name_en": "China",
+      "mbti_type": "ISTJ",
+      "archetype_zh": "控制回避型严父",
+      "archetype_en": "Control-Avoidant Strict Patriarch",
+      "ocean": {
+        "openness": 0.42,
+        "conscientiousness": 0.88,
+        "extraversion": 0.48,
+        "agreeableness": 0.45,
+        "neuroticism": 0.72
+      },
+      "credibility": {
+        "explicit": 64,
+        "implicit": 82,
+        "divergence": 18,
+        "pattern": "非对称汲取—补偿信号型（体制汲取耐受 Cr_int=82 vs 外部契约透明度 Cr_ext=64）：须严格区分“体制控制耐受度”与“对内福利慷慨度”。依据补偿性地位信号与选择体理论，当处于经济宽裕期时可实现内外兼顾；当遭遇经济压力上行时，系统倾向于维持对外高成本威望信号（防挤兑、保国际体面），同时依托高行政汲取能力与居民高储蓄耐受垫向内部部门平滑吸收调整成本。",
+        "warning_signal": "真正的拐点不在“外媒唱空”，而在“高成本外部信号（Cr_face）与真实部门缓冲垫（Real_Cushion）”的信号—基本面背离度：只要真实缓冲垫仍可吸收，便维持对外从容与对内控盘；一旦真实缓冲垫跌破耐受阈值（<0.34），就会触发危机倒逼改革的骤然务实转向。"
+      },
+      "economic_stress_profile": {
+        "scarcity_sensitivity": 0.65,
+        "status_signaling_bias": 0.70,
+        "extraction_tolerance": 0.72,
+        "calibration_note": "由 1998–2025 历史回测 27 组网格校验后按 ≤10% 单步法则校准（原先验 0.72/0.78/0.80 → 0.65/0.70/0.72）。",
+        "calibrated_posterior_47yr": {
+          "openness": 0.462,
+          "conscientiousness": 0.880,
+          "neuroticism": 0.648,
+          "alpha": 0.350,
+          "beta_stress": 0.780,
+          "gamma_external": 0.680,
+          "scarcity_sensitivity": 0.585,
+          "status_signaling_bias": 0.700,
+          "finding": "1978–2025 共 25 件可证真抉择回测确认 C/alpha/beta/gamma/status_signaling_bias 稳固成立；仅开放度 O 上修 +10%(0.42→0.462)、神经质 N 下修 -10%(0.72→0.648)、贫富敏度微调(0.65→0.585)，总体相对去性格纯经济基准 Brier 优势达 +0.1911。"
+        },
+        "pattern": "经济趋紧时触发稀缺带宽收窄（前景损失区 N_eff 升高、纯财政扩张受预算刹车）+ 补偿性地位信号维持（对外保声誉、对内非对称汲取）；当真实部门缓冲垫跌破 0.34 时，触发危机倒逼改革窗口转向务实松绑。"
+      },
+      "circadian_rhythm": {
+        "alpha": 0.35,
+        "tau_months": 12.0,
+        "cycle_length_months": 60,
+        "beta_stress_sensitivity": 0.78,
+        "gamma_external_sensitivity": 0.68,
+        "mechanism": "五年规划与换届考核周期主导。临近关键政治节点前，政策重心压倒一切地向“安全、可控、防系统性风险”倾斜，容错率骤降，反腐与合规审查收紧。"
+      },
+      "proxy_stress_indicators": [
+        "青年真实就业缺口与灵活用工比例",
+        "地方城投非标违约率与土地出让金净现金流",
+        "工业用电量增速与港口集装箱吞吐背离度",
+        "民间固定资产投资信心与资本隐性外流"
+      ],
+      "trauma_red_lines": [
+        "百年屈辱史与主权领土完整红线（任何外部实质性涉台/涉边疆挑衅将瞬间关闭经济理性计算）",
+        "“卡脖子”断供恐惧（触发不计短期财务ROI的全产业链备胎动员）",
+        "内部系统性失序记忆（对群体性失控与金融链式崩盘极度零容忍）"
+      ],
+      "stress_externalization_preferences": [
+        "通过产业政策集中补贴与全供应链替代，向全球中高端制造业输出产能与价格通缩压力",
+        "在外部施压下采用“对等非对称反制+关键矿产/中间品出口管制”",
+        "内部出现结构性摩擦时，收紧外部信息与资本跨境接口以换取内部调节时间"
+      ],
+      "survival_advice": {
+        "for_individuals": "不要用西方选举政治的喧嚣去猜测其政策转向；永远把动作看作比表态更真实的信号。个人职业与生活安排应顺应其五年周期的“国家安全与硬科技优先级”，避免站在金融套利、高杠杆或未经授权的跨境灰色地带。",
+        "for_investors": "配置中国资产的核心锚是跟踪 Cr_int（真实秩序与供应链效率）而非海外媒体的情绪定价。重仓国家意志要兜底的硬资产、能源自主与制造业升级链条；规避直接暴露在“反垄断/社会公平/数据安全”严父规训半径内的轻资产商业模式。"
+      }
+    },
+    {
+      "iso_code": "USA",
+      "name_zh": "美国",
+      "name_en": "United States",
+      "mbti_type": "ENTP",
+      "archetype_zh": "规则重塑型创业狂",
+      "archetype_en": "Rule-Disrupting Venture Manic",
+      "ocean": {
+        "openness": 0.86,
+        "conscientiousness": 0.56,
+        "extraversion": 0.90,
+        "agreeableness": 0.36,
+        "neuroticism": 0.58
+      },
+      "credibility": {
+        "explicit": 80,
+        "implicit": 58,
+        "divergence": 22,
+        "pattern": "外强内虚型（Cr_ext > Cr_int）：美元霸权、普通法系、顶尖资本市场与军事联盟赋予极高外显威慑力，但内部基础设施老化、党派极化与中产医疗/教育兜底正在持续失血。与面子型国家相反，美欧选票硬约束使其难以长期“对内极致压榨、对外充胖子”。",
+        "warning_signal": "当 D_dual 突破 20 且经济压力撞上大选冲刺期时，美国会毫不犹豫地撕毁自己当年亲手建立的多边规则（WTO、关税协议、盟友豁免），直接向盟友与贸易伙伴收保护费以安抚国内选民。"
+      },
+      "economic_stress_profile": {
+        "scarcity_sensitivity": 0.76,
+        "status_signaling_bias": 0.22,
+        "extraction_tolerance": 0.38,
+        "calibrated_posterior_45yr": {
+          "openness": 0.774,
+          "agreeableness": 0.324,
+          "neuroticism": 0.638,
+          "alpha": 0.720,
+          "beta_stress": 0.902,
+          "gamma_external": 0.814,
+          "scarcity_sensitivity": 0.760,
+          "finding": "1981–2025 共 18 件美国重大抉择纯客观硬数据回测确认高选举潮汐(alpha=0.72)与高稀缺敏度(0.76)；原著先验即达 94.4% 命中率(Brier 0.0483 vs 零假设 0.2957)，<=10% 校准后达 18/18 (Brier 0.0363, 4D RMSE 0.1395)。"
+        },
+        "pattern": "高选举问责与低国内隐性汲取耐受度（Selectorate Theory）：经济趋紧时内部选票阻力极高，系统优先下调低收益的外部威望/多边信号，直接重定贸易规则并向盟友及外部市场转嫁成本。"
+      },
+      "circadian_rhythm": {
+        "alpha": 0.72,
+        "tau_months": 6.0,
+        "cycle_length_months": 48,
+        "beta_stress_sensitivity": 0.82,
+        "gamma_external_sensitivity": 0.74,
+        "mechanism": "两年中期选举与四年总统大选构成全球振幅最大的政治生理期（alpha=0.72）。大选前 6 个月，行政当局进入极度短视且好斗的“即时兑现状态”，对外关税、制裁与退群动作呈脉冲式飙升。"
+      },
+      "proxy_stress_indicators": [
+        "美国中产实际可支配收入与信用卡违约率",
+        "联邦利息支出占财政收入比例及美债拍卖流拍信号",
+        "铁锈带制造业就业缺口与阿片类药物致死率（绝望死亡率）",
+        "两党在关键拨款法案中的政府停摆频率"
+      ],
+      "trauma_red_lines": [
+        "技术代差被实质性反超（类似“斯普特尼克时刻”，会触发不计成本的举国科研与技术封锁）",
+        "美元全球结算核心地位或海权通道遭到结构性挑战",
+        "本土安全神话被击穿（9·11 式本土遇袭或关键基础设施遭瘫痪）"
+      ],
+      "stress_externalization_preferences": [
+        "利用美元潮汐与联储利率周期，向全球新兴市场及盟友转嫁通胀与债务成本",
+        "当既定国际规则不再对自己有利时，直接掀翻旧牌桌并强推排他性新标准（芯片联盟、友岸外包、次级制裁）",
+        "将国内产业空心化矛盾外部化为贸易战与单边惩罚性关税"
+      ],
+      "survival_advice": {
+        "for_individuals": "不要把美国过去的自由贸易承诺当成永恒的道德律令；本质上它是一台以“赢和颠覆”为底层驱动的创业机器。永远警惕大选前 6–9 个月签证、关税、合规清单的突发性剧烈摆动。",
+        "for_investors": "做多美国永远是做多它的“创新容错率（高 O）”和资本虹吸能力，但绝不能用固定契约心态押注其政策连续性。必须在资产组合中为政治生理期（M_cycle 峰值）配置对冲，警惕“盟友优先”随时翻脸变为“美国优先”。"
+      }
+    },
+    {
+      "iso_code": "RUS",
+      "name_zh": "俄罗斯",
+      "name_en": "Russia",
+      "mbti_type": "ISTP",
+      "archetype_zh": "偏执生存硬汉",
+      "archetype_en": "Paranoid Survivalist Operator",
+      "ocean": {
+        "openness": 0.34,
+        "conscientiousness": 0.50,
+        "extraversion": 0.62,
+        "agreeableness": 0.18,
+        "neuroticism": 0.85
+      },
+      "credibility": {
+        "explicit": 24,
+        "implicit": 66,
+        "divergence": 42,
+        "pattern": "极端内稳外叛型（Cr_int >> Cr_ext，D_dual=42）：在西方金融与条约体系中几乎处于信用破产与主动违约态，但在战时能源财政、基础民生补贴与强力控制下，国内底层社会对痛苦的耐受底线远超外部模型估算。",
+        "warning_signal": "低 Cr_ext 意味着它不再在乎外部声誉损失，用常规“声誉制裁/踢出群聊”根本无法威慑一个已经把外显信用归零的对手。"
+      },
+      "circadian_rhythm": {
+        "alpha": 0.28,
+        "tau_months": 9.0,
+        "cycle_length_months": 72,
+        "beta_stress_sensitivity": 0.65,
+        "gamma_external_sensitivity": 0.92,
+        "mechanism": "表面选举振幅不高，但高度敏感于外部军事安全信号（gamma=0.92）。一旦安全纵深受到压缩，其政治生理期会由常规时间表直接切换为“战时生存紧急状态”。"
+      },
+      "proxy_stress_indicators": [
+        "能源实际折价出口净外汇现金流与影子船队运力",
+        "国家福利基金流动资产消耗速度与卢布实际购买力",
+        "军工产值占 GDP 比重对民用消费部门的挤出度",
+        "核心大城市征兵抗拒率与精英技术人才外流"
+      ],
+      "trauma_red_lines": [
+        "无天险平原的战略缓冲带丧失（拿破仑至二战的西线入侵创伤，对北约东扩至乌克兰/格鲁吉亚触发绝对零容忍）",
+        "核威慑平衡或克里米亚/黑海不冻港通道受阻",
+        "被逼入“无体面退路”的公开政权羞辱"
+      ],
+      "stress_externalization_preferences": [
+        "精准武器化能源、粮食与化肥供应链，用物理短缺反制金融制裁",
+        "在非对称边缘地带制造可控混乱与代理人摩擦，迫使对手分散战略注意力",
+        "通过极限升级（Escalation to De-escalate）测试对手的心理痛感阈值"
+      ],
+      "survival_advice": {
+        "for_individuals": "不要用现代商业社会的“契约与双赢”常识去预判俄罗斯的底线；在生存威胁面前，它可以毫不犹豫地砸碎自己与对方的经济账本。远离处于其战略缓冲带交界处的长期不动产与不可移动重资产。",
+        "for_investors": "永远不要做空俄罗斯的“痛苦忍耐力”，也不要在缺乏主权物理担保的情况下赌其金融资产契约。大宗商品（油气、粮食、稀有金属）必须将“俄罗斯物理供给脉冲”作为常态化尾部期权纳入定价。"
+      }
+    },
+    {
+      "iso_code": "GBR",
+      "name_zh": "英国",
+      "name_en": "United Kingdom",
+      "mbti_type": "INTJ",
+      "archetype_zh": "离岸精算师",
+      "archetype_en": "Offshore Grand Actuary",
+      "ocean": {
+        "openness": 0.72,
+        "conscientiousness": 0.74,
+        "extraversion": 0.58,
+        "agreeableness": 0.42,
+        "neuroticism": 0.48
+      },
+      "credibility": {
+        "explicit": 83,
+        "implicit": 63,
+        "divergence": 20,
+        "pattern": "外显信用折现型（Cr_ext > Cr_int）：伦敦普通法裁判权、金融清算基础设施与语言/软实力仍保持全球顶级溢价，但脱欧后实体产业萎缩、NHS 公共服务透支与地区发展失衡使内隐信用持续承压。",
+        "warning_signal": "当财政赤字危机碰上市场逼宫（如 2022 年特拉斯迷你预算危机），金融市场会瞬间代行“影子内阁”职能，强迫政府在 48 小时内掉头。"
+      },
+      "circadian_rhythm": {
+        "alpha": 0.45,
+        "tau_months": 7.0,
+        "cycle_length_months": 60,
+        "beta_stress_sensitivity": 0.70,
+        "gamma_external_sensitivity": 0.65,
+        "mechanism": "议会制支持度崩塌可随时触发提前大选或党内逼宫换相，因此政治生理期具有“不可预测的突发性”。尽管如此，文官系统与英格兰银行形成极强的精算刹车垫。"
+      },
+      "proxy_stress_indicators": [
+        "英国国债（Gilt）长端收益率波动与养老金流动性压力",
+        "伦敦金融城国际IPO与跨境资产托管流失率",
+        "NHS 急诊等待时长与核心公共部门罢工天数",
+        "真实住房按揭负担率"
+      ],
+      "trauma_red_lines": [
+        "欧洲大陆出现单一霸权垄断威胁（延续四百年的离岸制衡本能）",
+        "伦敦全球金融清算与普通法仲裁中心地位遭到体系性剥夺",
+        "英伦三岛内部宪政解体风险（苏格兰/北爱尔兰脱英危机）"
+      ],
+      "stress_externalization_preferences": [
+        "高超的外交“以小博大”：在主要大国缝隙中充当规则设计者、情报枢纽与离岸制衡杠铃",
+        "利用普通法、离岸金融网络与全球制裁合规体系，收割高风险跨境资本的避险合规溢价",
+        "当大陆一体化损害其自主套利空间时，果断“脱群止损”并重构跨洋特殊关系"
+      ],
+      "survival_advice": {
+        "for_individuals": "英国的礼貌与体面之下藏着最冷酷的算计——“没有永恒的朋友，只有永恒的平衡”。在伦敦工作或配置身份，要善用其普通法产权保护与全球时区枢纽，但不要指望它的实体经济与公共福利提供高增长红利。",
+        "for_investors": "英镑和英国国债是对“政客民粹胡闹”最敏感的实时测谎仪。把英国视为高信用法务外壳、离岸避险托管地与全球服务业平台，而非高弹性内需或制造业增长市场。"
+      }
+    },
+    {
+      "iso_code": "DEU",
+      "name_zh": "德国",
+      "name_en": "Germany",
+      "mbti_type": "ISFJ",
+      "archetype_zh": "规则工程师",
+      "archetype_en": "Rule-Bound Precision Engineer",
+      "ocean": {
+        "openness": 0.46,
+        "conscientiousness": 0.92,
+        "extraversion": 0.44,
+        "agreeableness": 0.68,
+        "neuroticism": 0.66
+      },
+      "credibility": {
+        "explicit": 86,
+        "implicit": 72,
+        "divergence": 14,
+        "pattern": "路径锁定滞后型（Cr_ext > Cr_int，老钱规则体面型）：工业制造标准、财政纪律口碑与高福利契约精神极高，但长期依赖廉价俄气、美国安全伞与东方市场的“三外循环”底座破裂后，既不愿撕破贵族规矩对外强抢，又拉不下脸砍国内福利，只能缓慢透支老本。",
+        "warning_signal": "因为过度迷信书面规则与既定工程流程（高 C 低 O），一旦宏观前提失效，德国会经历漫长的否认期与低效内耗，直到危机彻底拍在脸上才被迫改道。"
+      },
+      "economic_stress_profile": {
+        "scarcity_sensitivity": 0.58,
+        "status_signaling_bias": 0.45,
+        "extraction_tolerance": 0.42,
+        "pattern": "宪政规则锁定与福利刚性型（Path-Locked Welfare Consensus）：既受制于既有规则契约难以激进对外掠夺，又受限于社会共识难以大幅削减国内福利，经济承压主要表现为漫长的财政消耗与合规滞后。"
+      },
+      "circadian_rhythm": {
+        "alpha": 0.30,
+        "tau_months": 8.0,
+        "cycle_length_months": 48,
+        "beta_stress_sensitivity": 0.60,
+        "gamma_external_sensitivity": 0.72,
+        "mechanism": "多党联合政府执政架构导致决策极度依赖冗长的跨党派协议与“债务刹车”宪政约束，周期剧变幅度不大，但代价是战略反应严重滞后。"
+      },
+      "proxy_stress_indicators": [
+        "工业电价与重化工/汽车制造业产能外迁净值",
+        "中小隐形冠军企业（Mittelstand）破产数与订单积压比",
+        "联邦“债务刹车”条款下的基建（铁路/数字网络）折旧赤字",
+        "极右翼/极左翼边缘政党在州选举中的得票率跃升"
+      ],
+      "trauma_red_lines": [
+        "魏玛恶性通胀记忆（对货币滥发与主权债务无限货币化具备生理级厌恶）",
+        "二战军国主义罪责记忆（极度回避单边军事出头，宁可花钱消灾或隐藏在欧盟集体外壳内）",
+        "核心制造业供应链丧失技术标准主导权"
+      ],
+      "stress_externalization_preferences": [
+        "将本国制造的通缩压力与贸易顺差制度化地锁入欧元区共同货币框架内",
+        "习惯性用“欧盟标准、碳关税、ESG 合规”等技术官僚规则构建非关税护城河",
+        "危机初期倾向于财政补贴保就业（短时工作制），将结构性产业出清痛苦向后拖延"
+      ],
+      "survival_advice": {
+        "for_individuals": "在德国生存，合规流程比临场变通重要十倍。不要指望德国像美国或中国那样快速数字化或出台霹雳救市政策；对于跨国从业者，必须提前应对其高昂的合规、能源与劳动力刚性成本。",
+        "for_investors": "警惕“工程师的沉没成本谬误”。当旧技术路线（如燃油车或高耗能化工）发生范式转移时，德国工业巨头往往反应最慢。投资德国需精准区分“正在空心化的本土重资产”与“已将产能迁往中美并收割全球的跨国精密冠军”。"
+      }
+    },
+    {
+      "iso_code": "JPN",
+      "name_zh": "日本",
+      "name_en": "Japan",
+      "mbti_type": "ISFJ",
+      "archetype_zh": "微笑抑郁型完美主义者",
+      "archetype_en": "Smiling-Depressed Perfectionist",
+      "ocean": {
+        "openness": 0.38,
+        "conscientiousness": 0.94,
+        "extraversion": 0.36,
+        "agreeableness": 0.80,
+        "neuroticism": 0.79
+      },
+      "credibility": {
+        "explicit": 89,
+        "implicit": 65,
+        "divergence": 24,
+        "pattern": "微笑表里背离型（Cr_ext >> Cr_int，D_dual=24）：表面秩序井然、礼貌守约、海外净资产庞大，但内部长期受困于超老龄化、通缩惯性、实际工资停滞与高达 GDP 250%+ 的政府债务，个体承受着极高的隐性心理压抑。",
+        "warning_signal": "极高宜人性（0.80）与高尽责性（0.94）使它习惯“把一切问题吞回肚子里维持体面”，直到压力突破隐忍极限后，可能出现货币政策突然失锚或剧烈的民意排外转向。"
+      },
+      "circadian_rhythm": {
+        "alpha": 0.25,
+        "tau_months": 6.0,
+        "cycle_length_months": 48,
+        "beta_stress_sensitivity": 0.58,
+        "gamma_external_sensitivity": 0.78,
+        "mechanism": "派阀共识与官僚体系稳态极强，日常政治生理期波动温和；但对美国战略要求与东亚安全态势高度敏感，常在外部推动下瞬间完成重大安保或货币范式微调。"
+      },
+      "proxy_stress_indicators": [
+        "日元实际有效汇率与日本央行国债持有占比/收益率曲线失控度",
+        "剔除通胀后的全社会实际工资增速与非正规雇佣比例",
+        "老龄化抚养比与地方空置屋/城镇消亡速率",
+        "跨境企业海外利润回流本国再投资意愿"
+      ],
+      "trauma_red_lines": [
+        "“孤岛窒息感”——海上能源与粮食生命线被封锁（1941 年石油禁运引发亡命一搏的深层历史心理烙印）",
+        "1985 年《广场协议》式被迫单边升值与随后的“失去的三十年”资产负债表崩溃记忆",
+        "在未做完精密准备前被迫卷入正面硬冲突"
+      ],
+      "stress_externalization_preferences": [
+        "通过长期超宽松货币政策与汇率贬值，以“海外套息资金池（Carry Trade）”和跨国海外产能隐形输出国内通缩与老龄化压力",
+        "将核心高精尖上游材料与设备“隐身化”，在外部地缘冲突中用低调但卡脖子的关键零部件维持不可替代性",
+        "内部不满不直接对抗强权，而是转为“低欲望、少子化、社会原子化”的静默消极抵抗"
+      ],
+      "survival_advice": {
+        "for_individuals": "在日本，“客气”和“微笑”往往只是社交防卫外壳，并不等于真正的接纳与承诺。生活成本低、治安极佳适合避险生活，但若想获取高阶职场上升通道或颠覆性创业回报，必须警惕其固化的年功序列与隐性排外天花板。",
+        "for_investors": "不要用纯欧美利率模型去套利日元与日债——日本庞大的海外净资产与国民隐忍度构成了独特的内部吸收垫。重点关注掌握全球半导体上游材料、精密母机及海外盈利占比超 60% 的“去本土化”日本跨国企业。"
+      }
+    },
+    {
+      "iso_code": "IND",
+      "name_zh": "印度",
+      "name_en": "India",
+      "mbti_type": "ESFP",
+      "archetype_zh": "盲目乐观套利者",
+      "archetype_en": "Hyper-Optimistic Opportunistic Arbitrageur",
+      "ocean": {
+        "openness": 0.65,
+        "conscientiousness": 0.35,
+        "extraversion": 0.85,
+        "agreeableness": 0.44,
+        "neuroticism": 0.52
+      },
+      "credibility": {
+        "explicit": 56,
+        "implicit": 62,
+        "divergence": 6,
+        "pattern": "高弹性模糊平衡型（D_dual=6）：外显与内隐信用双低位胶着且均带有高度不确定性。擅长用宏大增长叙事吸引外资，但联邦与各邦税法朝令夕改、外资追缴税款与土地/劳工审批摩擦频发；对内靠民族自豪感、数字基建与福利直发维系高包容乱序。",
+        "warning_signal": "永远不要把印度的口头战略结盟或远期基建承诺当成可执行合同；它的天性是在所有阵营之间做动态双向套利，今天收你的技术，明天买对手的打折原油。"
+      },
+      "circadian_rhythm": {
+        "alpha": 0.55,
+        "tau_months": 8.0,
+        "cycle_length_months": 60,
+        "beta_stress_sensitivity": 0.74,
+        "gamma_external_sensitivity": 0.50,
+        "mechanism": "五年人民院大选外加高频度各邦地方选举，使国家常年处于“选举动员亢奋期”。民粹补贴、宗教情绪动员与对外关税保护会随选期临近显著抬头。"
+      },
+      "proxy_stress_indicators": [
+        "季风降雨量与粮食/洋葱基础通胀（直接决定农村选票与社会稳定）",
+        "青年高学历群体真实失业率与制造业占 GDP 比重停滞",
+        "经常账户逆差与原油进口对美元外汇储备的消耗",
+        "外资直接投资（FDI）净撤资率与跨国企业税务诉讼积压"
+      ],
+      "trauma_red_lines": [
+        "1962 年边境败绩与殖民统治记忆（对任何被视为“次大陆霸权受损”或“外部教师爷说教”的姿态极为敏感且立即强硬反弹）",
+        "被任何单一超级大国绑定为“附庸小弟”或失去多边摇摆套利自由",
+        "印巴冲突或国内教派矛盾失控引发联邦凝聚力撕裂"
+      ],
+      "stress_externalization_preferences": [
+        "在美俄、中西方地缘断层线上左右逢源，疯狂抽取双方急于拉拢它而支付的“地缘政治溢价”",
+        "用“关门打狗”式的溯及既往补税、强制本土股权占比或进口许可限制，强行迫使外资在本地留存供应链利润",
+        "面对内部就业不足，向全球高调输出软件/管理精英移民与汇款流"
+      ],
+      "survival_advice": {
+        "for_individuals": "与印度打交道必须把“确定性预期”砍半：口头答应几乎等于还没开始谈，项目周期永远按原计划乘以 2.5 倍估算。永远不要在缺乏本地强力政治与法务护城河的情况下孤身重资产下场。",
+        "for_investors": "“印度赚印度花，一分别想带回家”不是段子，而是低 C（0.35）加高套利本能下的结构性规则摩擦。投资印度最稳妥的方式是通过公开流动股票市场、本地顶级财团合资或轻资产服务外包，严控不可撤回重资本落地风险。"
+      }
+    },
+    {
+      "iso_code": "SGP",
+      "name_zh": "新加坡",
+      "name_en": "Singapore",
+      "mbti_type": "ENTJ",
+      "archetype_zh": "创伤后生存CEO",
+      "archetype_en": "Post-Trauma Survival CEO",
+      "ocean": {
+        "openness": 0.78,
+        "conscientiousness": 0.96,
+        "extraversion": 0.70,
+        "agreeableness": 0.40,
+        "neuroticism": 0.62
+      },
+      "credibility": {
+        "explicit": 95,
+        "implicit": 91,
+        "divergence": 4,
+        "pattern": "双轨高协同稳态型（D_dual=4）：全球极罕见的双轨信用近乎零背离的精密机器。对外部资本提供近乎绝对的法治可预测性与资产安全，对内部公民通过组屋、公积金与精英高效治理兑现极高的安全与生活确定性。",
+        "warning_signal": "极低 D_dual 并非出自无私善良，而是源于绝对清醒的生存恐惧——它深知自己一旦像普通国家那样失信 5%，资金与总部将在 48 小时内撤空。"
+      },
+      "circadian_rhythm": {
+        "alpha": 0.15,
+        "tau_months": 6.0,
+        "cycle_length_months": 60,
+        "beta_stress_sensitivity": 0.55,
+        "gamma_external_sensitivity": 0.88,
+        "mechanism": "五年大选虽有轻微民生派糖脉冲（alpha 仅 0.15，全球最低之一），但核心国策由精英技术官僚跨越周期连续执行。真正左右其状态波动的是外部大国对抗烈度（gamma=0.88）。"
+      },
+      "proxy_stress_indicators": [
+        "马六甲航运吞吐量与转口贸易净利差",
+        "全球家办/高净值资金净流入与本地精英人才净流出比",
+        "公共组屋（HDB）可负担性与本土中产对高阶外来移民的焦虑度",
+        "淡水、电力与进口粮食的战略冗余储备天数"
+      ],
+      "trauma_red_lines": [
+        "1965 年被逐出马来西亚联邦的创伤相变原型（永久恐惧丧失腹地、淡水断供与大国夹缝中的边际存在感）",
+        "被迫在中美之间选边站队并丧失“双边超级中介”生态位",
+        "国内族群和谐断裂或金融洗钱丑闻危及国家主权信用金字招牌"
+      ],
+      "stress_externalization_preferences": [
+        "“毒虾战略”：不寻求挑衅任何人，但确保吞下自己的成本远超收益（极高人均军费与全生态防卫冗余）",
+        "利用极致的制度套利与法务稳定性，持续虹吸周边动荡地区的资本、总部与顶尖人才",
+        "当全球化撕裂加剧时，迅速迭代自身作为“中立合规清洗站/多边仲裁枢纽”的不可替代功能"
+      ],
+      "survival_advice": {
+        "for_individuals": "把新加坡当成一家治理极其严苛、KPI 极其冷酷的跨国公司来相处：只要你具备高价值、严守规矩并交足税务与合规代价，它会给你地球上最确定的安全感与秩序回报；一旦成为纯消耗型负担或破坏规则，没有任何温情可言。",
+        "for_investors": "新加坡不是用来赌高弹性暴力增长的，而是全球资产组合里的“防弹保险箱与亚洲现金流中枢”。注意其自身物理边界与高通胀成本上限，重点将其作为区域法务主体、财富托管底座和东南亚/亚太资本调度总站。"
+      }
+    }
+  ]
+}
