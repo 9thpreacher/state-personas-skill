@@ -98,13 +98,22 @@ def _detect_country_standalone(event_text: str) -> str:
 def _parse_event_standalone(event_text: str) -> Dict[str, Any]:
     txt = (event_text or "").strip()
     low = txt.lower()
-    amp = 1.35 if any(k in low for k in ("全面", "极限", "100%", "三位数", "突发", "彻底", "封锁", "all-out", "total", "sweeping")) else (
+    war_kws = (
+        "打起来", "开战", "开打", "开火", "交火", "动武", "攻打", "武统", "入侵", "空袭",
+        "轰炸", "导弹打击", "宣战", "热战", "爆发战争", "爆发冲突", "打仗", "武装冲突",
+        "at war", "war breaks out", "invades", "invasion", "airstrike", "missile strike",
+        "armed conflict", "shooting war", "opened fire", "kinetic war", "military strike",
+    )
+    war_active = any(k in low for k in war_kws) or bool(re.search(r"(?:和|跟|与|对|同).{1,10}(?:打起来|开战|开打|交火|开火|动武|打仗)", txt))
+    if war_active and any(k in low for k in ("停火", "结束战争", "和谈", "ceasefire", "peace deal")):
+        war_active = False
+    amp = 1.35 if (war_active or any(k in low for k in ("全面", "极限", "100%", "三位数", "突发", "彻底", "封锁", "all-out", "total", "sweeping"))) else (
         0.65 if any(k in low for k in ("温和", "小幅", "局部", "mild", "modest", "limited")) else 1.0
     )
     tariff = min(100.0, 55.0 * amp) if any(k in low for k in ("关税", "贸易战", "301", "tariff", "trade war", "levy")) else 0.0
     tech = min(100.0, 65.0 * amp) if any(k in low for k in ("芯片", "半导体", "算力", "断供", "制裁", "chip", "semiconductor", "sanction", "embargo")) else 0.0
-    geo = min(100.0, 75.0 * amp) if any(k in low for k in ("台海", "台湾", "南海", "主权", "军演", "封锁", "战争", "冲突", "霍尔木兹", "航运", "taiwan", "blockade", "military", "war", "hormuz")) else 0.0
-    truce = min(0.55, 0.35 * amp) if any(k in low for k in ("休战", "降税", "协议", "免签", "缓和", "停火", "和谈", "truce", "rollback", "deal", "ceasefire", "price floor")) else 0.0
+    geo = 100.0 if war_active else (min(100.0, 75.0 * amp) if any(k in low for k in ("台海", "台湾", "南海", "主权", "军演", "封锁", "战争", "冲突", "霍尔木兹", "航运", "taiwan", "blockade", "military", "war", "hormuz")) else 0.0)
+    truce = 0.0 if war_active else (min(0.55, 0.35 * amp) if any(k in low for k in ("休战", "降税", "协议", "免签", "缓和", "停火", "和谈", "truce", "rollback", "deal", "ceasefire", "price floor")) else 0.0)
     gfc = min(0.45, 0.25 * amp) if any(k in low for k in ("加息", "强美元", "贬值", "油价", "通胀", "rate hike", "oil shock", "inflation")) else (
         -0.20 if any(k in low for k in ("降息", "宽松", "rate cut", "dovish")) else 0.0
     )
@@ -114,8 +123,24 @@ def _parse_event_standalone(event_text: str) -> Dict[str, Any]:
     pct_m = re.search(r"(\d{2,3})\s*%", txt)
     if pct_m and tariff > 0:
         tariff = min(100.0, float(pct_m.group(1)))
-    ext_delta = round(_clamp_local(0.35 * (tariff / 100.0) + 0.45 * (tech / 100.0) + 0.40 * (geo / 100.0) - 0.30 * truce, -0.30, 0.65), 4)
+    if war_active:
+        domain = "kinetic_war"
+    elif truce > 0 and truce * 100.0 >= max(tariff, tech, geo) * 0.45:
+        domain = "deescalation"
+    elif geo > 0 and geo >= max(tariff, tech):
+        domain = "geopolitical_tension"
+    elif tariff > 0 or tech > 0:
+        domain = "trade_tech"
+    elif abs(gfc) > 0:
+        domain = "financial_macro"
+    elif abs(dom) > 0:
+        domain = "domestic_crisis"
+    else:
+        domain = "general"
+    ext_delta = 0.65 if war_active else round(_clamp_local(0.35 * (tariff / 100.0) + 0.45 * (tech / 100.0) + 0.48 * (geo / 100.0) - 0.30 * truce, -0.30, 0.65), 4)
     return {
+        "event_domain": domain,
+        "war_active": war_active,
         "tariff_shock": round(tariff, 1),
         "tech_embargo": round(tech, 1),
         "geopolitical_friction": round(geo, 1),
@@ -123,7 +148,7 @@ def _parse_event_standalone(event_text: str) -> Dict[str, Any]:
         "delta_truce_window": round(truce, 3),
         "delta_gfc": round(gfc, 3),
         "delta_external_shock": ext_delta,
-        "trauma_trigger": tech >= 50.0 or geo >= 70.0,
+        "trauma_trigger": bool(war_active or tech >= 50.0 or geo >= 70.0),
     }
 
 
@@ -212,30 +237,61 @@ def _run_ask_standalone(args: argparse.Namespace) -> Dict[str, Any]:
     post_env["trauma_trigger"] = bool(base_env.get("trauma_trigger") or parsed["trauma_trigger"])
 
     base_p, base_4d, _, _ = _standalone_response(card, base_env)
-    post_p, post_4d, esi_post, eff = _standalone_response(card, post_env)
+    eval_env = dict(post_env)
+    if eval_env["trauma_trigger"]:
+        eval_env["real_cushion"] = max(0.40, base_env["real_cushion"])
+    post_p, post_4d, esi_post, eff = _standalone_response(card, eval_env)
+    if parsed.get("war_active"):
+        post_p = max(post_p, 0.88)
+        post_4d = {
+            "domestic_control": max(post_4d["domestic_control"], 0.88),
+            "industrial_mobilization": max(post_4d["industrial_mobilization"], 0.88),
+            "external_counterstrike": max(post_4d["external_counterstrike"], 0.90),
+            "tactical_openness": min(post_4d["tactical_openness"], 0.12),
+        }
 
     is_en = args.lang == "en"
     prof = (snap["profiles_en"] if is_en else snap["profiles_zh"])[iso]
     cname = prof["name"] if is_en else card["name_zh"]
     nick = prof["nickname"]
-    likely: List[str] = []
-    if post_env["trauma_trigger"] or post_4d["external_counterstrike"] >= 0.55:
-        likely.append(prof["hardline_do"])
-    if post_4d["domestic_control"] >= 0.58:
-        likely.append(prof["control_do"])
-    if post_4d["tactical_openness"] >= 0.48 or parsed["delta_truce_window"] > 0.15:
-        likely.append(prof["open_do"])
-    if post_env["real_cushion"] < 0.38 or esi_post >= 0.62:
-        likely.append(prof["crunch_do"])
-    if len(likely) < 2:
-        likely.append(prof["control_do"] if post_p >= 0.5 else prof["open_do"])
-    likely = list(dict.fromkeys(likely))[:3]
+    if parsed.get("war_active"):
+        likely = (
+            [
+                f"Shift immediately into wartime mobilization and strategic defense rather than peacetime commercial bargaining",
+                f"Lock down domestic financial, currency, energy, and supply-chain guardrails to prevent internal disorder",
+                f"Signal high-intensity deterrence and asymmetric counter-levers against external intervention",
+            ]
+            if is_en
+            else [
+                "立即切入战时/准战时最高动员与战略资源统筹，暂停和平期日常经济算盘",
+                "对内第一时间启动金融稳定、资本外汇管制、能源粮食储备调度与舆论稳盘",
+                "针对第三方军事介入或极端金融冻结，亮出高烈度威慑与不对称反制底牌",
+            ]
+        )
+        headline = (
+            f"Wartime survival mode: {cname} ({nick}) is likely to {likely[0]}."
+            if is_en
+            else f"战时最高动员：{cname}（{nick}）大概率{likely[0]}。"
+        )
+    else:
+        likely = []
+        if post_env["trauma_trigger"] or post_4d["external_counterstrike"] >= 0.55:
+            likely.append(prof["hardline_do"])
+        if post_4d["domestic_control"] >= 0.58:
+            likely.append(prof["control_do"])
+        if post_4d["tactical_openness"] >= 0.48 or parsed["delta_truce_window"] > 0.15:
+            likely.append(prof["open_do"])
+        if post_env["real_cushion"] < 0.38 or esi_post >= 0.62:
+            likely.append(prof["crunch_do"])
+        if len(likely) < 2:
+            likely.append(prof["control_do"] if post_p >= 0.5 else prof["open_do"])
+        likely = list(dict.fromkeys(likely))[:3]
 
-    headline = (
-        f"{'Red line hit' if post_env['trauma_trigger'] else ('Pragmatic pivot' if parsed['delta_truce_window'] > 0.15 else 'Expected stance')}: {cname} ({nick}) is likely to {likely[0]}."
-        if is_en
-        else f"{'踩中红线' if post_env['trauma_trigger'] else ('务实接招' if parsed['delta_truce_window'] > 0.15 else '综合应对')}：{cname}（{nick}）大概率{likely[0]}。"
-    )
+        headline = (
+            f"{'Red line hit' if post_env['trauma_trigger'] else ('Pragmatic pivot' if parsed['delta_truce_window'] > 0.15 else 'Expected stance')}: {cname} ({nick}) is likely to {likely[0]}."
+            if is_en
+            else f"{'踩中红线' if post_env['trauma_trigger'] else ('务实接招' if parsed['delta_truce_window'] > 0.15 else '综合应对')}：{cname}（{nick}）大概率{likely[0]}。"
+        )
     return {
         "mode": "standalone_skill_engine",
         "event_text": args.event,
